@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayurcure</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #136a34 !important;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: white !important;
+    }
+    .navbar-nav .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin-left: 1rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #dfe6e9 !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url('images/ayurveda-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      flex-direction: column;
+      padding: 0 15px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero .btn {
+      background-color: #28a745;
+      border: none;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+    }
+    .hero .btn:hover {
+      background-color: #218838;
+    }
+    .hero .btn-outline-light {
+      border: 2px solid #fff;
+      color: #fff;
+      font-weight: 600;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+    }
+    .hero .btn-outline-light:hover {
+      background-color: #fff;
+      color: #28a745;
+    }
+
+    /* Why Choose Section */
+    .why-section i {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+    .why-section i:hover {
+      transform: scale(1.2);
+      color: #1e7e34;
+    }
+
+    /* Benefits of Ayurveda Section */
+    .benefits-section {
+      padding: 60px 15px;
+      text-align: center;
+      background-color: #f3fcf6;
+    }
+    .benefits-section .benefits-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+    .benefit-card {
+      background-color: #ecfef3;
+      border-radius: 12px;
+      padding: 30px 20px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+    }
+    .benefit-icon {
+      font-size: 2.5rem;
+      color: #28a745;
+      margin-bottom: 15px;
+    }
+    .benefit-title {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .benefit-subtitle {
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* Popular Remedies Section */
+    .popular-remedies {
+      background-color: #e6f3e9;
+      padding: 60px 15px;
+      text-align: center;
+    }
+    .popular-remedies h2 {
+      font-weight: 900;
+      margin-bottom: 40px;
+    }
+    .remedy-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      max-width: 320px;
+      margin: 0 auto 30px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    .remedy-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+    }
+    .remedy-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .remedy-content {
+      padding: 20px 24px 28px;
+      text-align: left;
+    }
+    .remedy-content h5 {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .remedy-content p {
+      color: #555;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .stars {
+      color: #f2c94c;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    @media(min-width: 768px) {
+      .remedies-row {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+      }
+      .remedy-card {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Login Check
+  <script>
+    // Redirect to signin.html if not logged in
+    if (localStorage.getItem("loggedIn") !== "true") {
+      window.location.href = "signin.html";
+    }
+  </script> -->
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="#"><i class="bi bi-flower1"></i> Ayurcure</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          
+          <li class="nav-item"><a class="nav-link" href="signin.html">sign in</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="illness.html">Illness</a></li>
+          <li class="nav-item"><a class="nav-link" href="feedback.html">Feedback</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>WELCOME TO AYURCURE</h1>
+    <p>Discover the Power of Ayurveda</p>
+    <div>
+      <a href="#why" class="btn btn-success btn-lg me-2">Start Your Wellness Journey →</a>
+    </div>
+  </section>
+
+  <!-- Why Choose Section -->
+  <section id="why" class="py-5 bg-light text-center why-section">
+    <div class="container">
+      <h2 class="fw-bold mb-5">Why Choose Ayurcure?</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="mb-3">
+              <i class="bi bi-flower1 text-success display-5"></i>
+            </div>
+            <h5 class="fw-bold">Natural Remedies</h5>
+            <p class="text-muted">
+              Experience the healing power of nature with our traditional Ayurvedic remedies.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="mb-3">
+              <i class="bi bi-shield-check text-success display-5"></i>
+            </div>
+            <h5 class="fw-bold">Safe & Effective</h5>
+            <p class="text-muted">
+              Time-tested remedies that are safe and proven to be effective.
+            </p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4">
+            <div class="mb-3">
+              <i class="bi bi-clock text-success display-5"></i>
+            </div>
+            <h5 class="fw-bold">Quick Relief</h5>
+            <p class="text-muted">
+              Find instant solutions for common health concerns.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Remedies Section -->
+  <section class="popular-remedies">
+    <div class="container">
+      <h2>Popular Remedies</h2>
+      <div class="remedies-row">
+        <div class="remedy-card">
+          <img src="https://media.istockphoto.com/id/1372776305/photo/curcuma-longa-turmeric-and-ginger-powder-rhizomes-and-tea.jpg?s=612x612&w=0&k=20&c=k73-MKAhJW8EsepHgGBLIAX-NrtKRAEjQ3EyrFTifh8=" alt="Turmeric, honey, ginger" />
+          <div class="remedy-content">
+            <h5>Sore Throat Relief</h5>
+            <p>Ingredients: Turmeric, Honey, Ginger</p>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="remedy-card">
+          <img src="https://media.istockphoto.com/id/968749826/photo/tea-of-holy-basil-in-cup-isolated-on-white-background-ocimum-sanctum-plant.jpg?s=612x612&w=0&k=20&c=lsq2nlNAoSTEW-t4w3g46wW9v2a-XCNuLHB0_981tLE=" alt="Holy basil, ginger, honey" />
+          <div class="remedy-content">
+            <h5>Immunity Booster</h5>
+            <p>Ingredients: Holy Basil, Ginger, Honey</p>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="remedy-card">
+          <img src="https://www.snapdragonlife.com/siteimages/blog/lemon-ginger.png" alt="Mint, ginger, lemon" />
+          <div class="remedy-content">
+            <h5>Digestive Aid</h5>
+            <p>Ingredients: Mint, Ginger, Lemon</p>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits of Ayurveda Section -->
+  <section class="benefits-section">
+    <div class="container">
+      <h2 class="benefits-heading">Benefits of Ayurveda</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-5 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon">❤️</div>
+            <div class="benefit-title">Holistic Healing</div>
+            <div class="benefit-subtitle">Treats the root cause, not just symptoms</div>
+          </div>
+        </div>
+        <div class="col-md-5 col-lg-4">
+          <div class="benefit-card">
+            <div class="benefit-icon">📖</div>
+            <div class="benefit-title">Ancient Wisdom</div>
+            <div class="benefit-subtitle">5000+ years of proven healing knowledge</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Logout Script -->
+  <!-- <script>
+    document.getElementById("logout").addEventListener("click", function() {
+      localStorage.removeItem("loggedIn");
+      window.location.href = "signin.html";
+    });
+  </script>
+   -->
+
+</body>
+</html>

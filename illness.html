@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayurcure | Find Natural Remedies</title>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #fff;
+    margin: 0;
+  }
+
+  /* Navbar */
+  .navbar {
+    background-color: #166534;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 40px;
+    color: white;
+  }
+
+  .navbar a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+    font-weight: 500;
+  }
+
+  .navbar a:hover {
+    text-decoration: underline;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  /* Search Section */
+  .search-container {
+    max-width: 700px;
+    margin: 60px auto 20px;
+    background: #f9fff9;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .search-container h2 {
+    color: #065f46;
+  }
+
+  .search-box {
+    position: relative;
+    margin-top: 25px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 20px;
+    border: 1px solid #0b0b0b;
+    border-radius: 30px;
+    font-size: 16px;
+    outline: none;
+  }
+
+  input[type="text"]:focus {
+    border-color: #16a34a;
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #d4d4d4;
+    border-top: none;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 10;
+  }
+
+  .dropdown div {
+    padding: 10px 15px;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .dropdown div:hover {
+    background-color: #dcfce7;
+  }
+
+  .popular {
+    margin-top: 15px;
+    color: #4b5563;
+  }
+
+  .popular span {
+    color: #16a34a;
+    cursor: pointer;
+  }
+
+  .popular span:hover {
+    text-decoration: underline;
+  }
+
+  /* Remedy Card */
+  .remedy-card {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #f9fff9;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+  }
+
+  .remedy-card img {
+    width: 45%;
+    object-fit: cover;
+  }
+
+  .remedy-content {
+    padding: 25px;
+    flex: 1;
+  }
+
+  .remedy-content h3 {
+    color: #065f46;
+    margin-bottom: 5px;
+  }
+
+  .remedy-content h4 {
+    color: #166534;
+    margin-top: 0;
+  }
+
+  .why-box {
+    background-color: #ecfdf5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .save-btn {
+    flex: 1;
+    background-color: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .share-btn {
+    flex: 0.4;
+    background-color: white;
+    color: #166534;
+    border: 1px solid #166534;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .tag {
+    background: #d1fae5;
+    color: #065f46;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="logo">🌿 Ayurcure</div>
+  <div>
+     <a href="signin.html">Sign In</a>
+    <a href="index.html">Home</a>
+     <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="profile.html">Profile</a>
+    <a href="#">Illness</a>
+    <a href="feedback.html">Feedback</a>
+  </div>
+</div>
+
+<!-- Search Section -->
+<div class="search-container">
+  <h2>Find Natural Remedies</h2>
+  <p>Search for common ailments and discover effective home remedies</p>
+
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="What symptoms are you experiencing?" autocomplete="off">
+    <div id="dropdown" class="dropdown" style="display:none;"></div>
+  </div>
+
+  <div class="popular">
+    Popular searches:
+    <span onclick="setSearch('Fever')">Fever</span>,
+    <span onclick="setSearch('Cough')">Cough</span>,
+    <span onclick="setSearch('Cold')">Cold</span>
+  </div>
+</div>
+
+<div id="resultContainer"></div>
+
+<script>
+  // ✅ Get logged-in user ID from localStorage (set this during login)
+  const userId = localStorage.getItem("userId");
+
+  const remedies = [
+    { name: "Vomiting", remedy: "Ginger Tea", why: "Ginger helps calm the stomach and reduces nausea.", how: "Boil fresh ginger slices in water for 5 minutes, strain, and sip slowly.", tag: "Twice daily or as needed", image: "images/vomiting.jpg" },
+    { name: "Stomachache", remedy: "Peppermint Tea", why: "Relaxes stomach muscles and relieves cramps.", how: "Steep peppermint leaves in hot water and drink after meals.", tag: "After meals", image: "images/stomachache.jpg" },
+    { name: "Indigestion", remedy: "Fennel Seeds", why: "Fennel seeds aid digestion and relieve bloating.", how: "Chew a teaspoon of fennel seeds after meals or make fennel tea.", tag: "After meals", image: "images/indigestion.jpg" },
+    { name: "Headache", remedy: "Cold Compress", why: "Reduces inflammation and numbs the pain area.", how: "Apply a cold compress to the forehead for 15 minutes.", tag: "As needed", image: "images/headache.jpg" },
+    { name: "Fever", remedy: "Cold Compress", why: "Helps reduce body temperature naturally", how: "Apply a cool, damp cloth to the forehead, wrists, and neck to help lower body temperature.", tag: "Every 2-3 hours as needed", image: "images/fever.jpg" },
+    { name: "Cough", remedy: "Ginger Honey Tea", why: "Soothes the throat and helps clear congestion.", how: "Boil grated ginger in water, strain, and add honey. Drink twice daily.", tag: "Morning & evening", image: "images/cough.jpg" },
+    { name: "Cold", remedy: "Steam Inhalation", why: "Opens nasal passages and relieves congestion.", how: "Inhale steam from hot water with eucalyptus oil for 10 minutes.", tag: "Twice daily", image: "images/cold.jpg" }
+  ];
+
+  const input = document.getElementById('searchInput');
+  const dropdown = document.getElementById('dropdown');
+  const resultContainer = document.getElementById('resultContainer');
+
+  input.addEventListener('input', () => {
+    const value = input.value.toLowerCase();
+    dropdown.innerHTML = '';
+    if (value) {
+      const results = remedies.filter(r => r.name.toLowerCase().includes(value));
+      if (results.length > 0) {
+        results.forEach(r => {
+          const item = document.createElement('div');
+          item.textContent = r.name;
+          item.onclick = () => showRemedy(r);
+          dropdown.appendChild(item);
+        });
+        dropdown.style.display = 'block';
+      } else {
+        dropdown.style.display = 'none';
+      }
+    } else {
+      dropdown.style.display = 'none';
+    }
+  });
+
+  function setSearch(value) {
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+  }
+
+  async function showRemedy(remedy) {
+    dropdown.style.display = 'none';
+    input.value = remedy.name;
+
+    resultContainer.innerHTML = `
+      <div class="remedy-card">
+        <img src="${remedy.image}" alt="${remedy.name}">
+        <div class="remedy-content">
+          <p style="color:#047857;font-weight:600;">Natural Remedy</p>
+          <h3>${remedy.name}</h3>
+          <h4>${remedy.remedy}</h4>
+          <div class="why-box">
+            <strong>Why It Works:</strong>
+            <p>${remedy.why}</p>
+          </div>
+          <div style="margin-top:10px;">
+            <strong>How to Use:</strong>
+            <p>${remedy.how}</p>
+          </div>
+          <span class="tag">${remedy.tag}</span>
+        </div>
+      </div>
+    `;
+
+    // ✅ Save search to MongoDB
+    if (userId) {
+      try {
+        const response = await fetch("/api/users/save-search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId, query: remedy.name })
+        });
+
+        const data = await response.json();
+        console.log("✅ Search saved:", data);
+      } catch (err) {
+        console.error("❌ Error saving search:", err);
+      }
+    } else {
+      console.warn("⚠️ No user logged in — search not saved.");
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-box')) dropdown.style.display = 'none';
+  });
+</script>
+
+
+</body>
+</html>

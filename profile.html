@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayurcure - Profile</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: #f3fff3;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #136a2b;
+    padding: 10px 40px;
+  }
+
+  .navbar .logo {
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 22px;
+  }
+
+  .navbar .logo img {
+    height: 28px;
+    width: 28px;
+    margin-right: 8px;
+  }
+
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+
+  .navbar ul li {
+    margin: 0 18px;
+  }
+
+  .navbar ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: color 0.3s ease;
+  }
+
+  .navbar ul li a:hover {
+    color: #d0ffd0;
+  }
+
+  .profile {
+    width: 60%;
+    margin: 60px auto;
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .profile h2 {
+    text-align: center;
+    color: #136a2b;
+  }
+
+  .profile p {
+    font-size: 18px;
+    margin: 10px 0;
+  }
+
+  .buttons {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .buttons button {
+    padding: 10px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .edit-btn { background-color: #3c8d40; color: white; }
+  .delete-btn { background-color: #b33c3c; color: white; }
+
+  .edit-btn:hover { background-color: #327936; }
+  .delete-btn:hover { background-color: #a03030; }
+
+  /* Modal */
+  .modal {
+    display:none;
+    position: fixed;
+    z-index: 1000;
+    left:0; top:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 400px;
+  }
+
+  .modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border:1px solid #ccc;
+  }
+
+  .modal-content button {
+    width: 48%;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/OOjs_UI_icon_flower.svg" alt="Ayurcure Logo">
+    Ayurcure
+  </div>
+  <ul>
+     <li><a href="signin.html">Sign in</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="#">Profile</a></li>
+    <li><a href="illness.html">Illness</a></li>
+    <li><a href="feedback.html">Feedback</a></li>
+  </ul>
+</nav>
+
+<div class="profile">
+  <h2>User Profile</h2>
+  <p><strong>Full Name:</strong> <span id="fullname">Loading...</span></p>
+  <p><strong>Email:</strong> <span id="email">Loading...</span></p>
+  <p><strong>Mobile:</strong> <span id="mobile">Loading...</span></p>
+  <p><strong>Age:</strong> <span id="age">Loading...</span></p>
+  <p><strong>Gender:</strong> <span id="gender">Loading...</span></p>
+
+  <div class="buttons">
+    <button class="edit-btn" onclick="openEditModal()">Edit Profile</button>
+    <button class="delete-btn" onclick="deleteProfile()">Delete Profile</button>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal">
+  <div class="modal-content">
+    <h3>Edit Profile</h3>
+    <input type="text" id="editFullname" placeholder="Full Name" />
+    <input type="tel" id="editMobile" placeholder="Mobile Number" />
+    <input type="number" id="editAge" placeholder="Age" />
+    <select id="editGender">
+      <option value="" disabled>Select Gender</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <div style="display:flex; justify-content: space-between;">
+      <button onclick="updateProfile()">Save</button>
+      <button onclick="closeEditModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const userId = localStorage.getItem("userId");
+if(!userId) window.location.href = "signin.html"; // redirect if not logged in
+
+// Fetch user data
+async function loadProfile() {
+  try {
+    const res = await fetch(`/api/users/${userId}`);
+    const data = await res.json();
+    if(data.success) {
+      document.getElementById("fullname").textContent = data.user.fullname;
+      document.getElementById("email").textContent = data.user.email;
+      document.getElementById("mobile").textContent = data.user.mobile;
+      document.getElementById("age").textContent = data.user.age || "-";
+      document.getElementById("gender").textContent = data.user.gender || "-";
+
+      // Pre-fill edit modal
+      document.getElementById("editFullname").value = data.user.fullname;
+      document.getElementById("editMobile").value = data.user.mobile;
+      document.getElementById("editAge").value = data.user.age || "";
+      document.getElementById("editGender").value = data.user.gender || "";
+    } else {
+      alert("User not found. Redirecting to login.");
+      window.location.href = "signin.html";
+    }
+  } catch(err) {
+    console.error(err);
+    alert("Error fetching profile.");
+  }
+}
+loadProfile();
+
+// Edit modal functions
+function openEditModal() {
+  document.getElementById("editModal").style.display = "flex";
+}
+
+function closeEditModal() {
+  document.getElementById("editModal").style.display = "none";
+}
+
+// Update user profile
+async function updateProfile() {
+  const updatedData = {
+    fullname: document.getElementById("editFullname").value,
+    mobile: document.getElementById("editMobile").value,
+    age: document.getElementById("editAge").value,
+    gender: document.getElementById("editGender").value
+  };
+
+  try {
+    const res = await fetch(`/api/users/${userId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedData)
+    });
+    const data = await res.json();
+    if(data.success) {
+      alert("Profile updated successfully!");
+      closeEditModal();
+      loadProfile();
+    } else {
+      alert("Failed to update profile.");
+    }
+  } catch(err) {
+    console.error(err);
+    alert("Error updating profile.");
+  }
+}
+
+// Delete profile
+async function deleteProfile() {
+  if(!confirm("Are you sure you want to delete your profile? This cannot be undone.")) return;
+
+  try {
+    const res = await fetch(`/api/users/${userId}`, { method: "DELETE" });
+    const data = await res.json();
+    if(data.success) {
+      alert("Profile deleted successfully!");
+      localStorage.clear();
+      window.location.href = "signin.html";
+    } else {
+      alert("Failed to delete profile.");
+    }
+  } catch(err) {
+    console.error(err);
+    alert("Error deleting profile.");
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayurcure — Feedback</title>
+
+<!-- ✅ Login Check -->
+<script>
+  document.documentElement.style.display='none';
+  if(!localStorage.getItem("userId")){
+    alert("Please log in first to access this page.");
+    window.location.href="login.html";
+  } else { document.documentElement.style.display=''; }
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Segoe UI",sans-serif;background:linear-gradient(135deg,#E3F2FD,#FFF3E0);min-height:100vh;display:flex;flex-direction:column;}
+.navbar{background:linear-gradient(90deg,#388E3C,#66BB6A);display:flex;align-items:center;justify-content:space-between;padding:10px 40px;}
+.logo{font-size:28px;font-weight:bold;color:#fff;}
+.nav-links a{color:#fff;text-decoration:none;margin:0 15px;font-size:16px;padding:6px 10px;border-radius:4px;}
+.nav-links a:hover{background:rgba(255,255,255,0.2);}
+.container{flex:1;width:90%;max-width:600px;margin:40px auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1);}
+.container h2{text-align:center;margin-bottom:25px;color:#2E7D32;font-size:32px;}
+label{display:block;margin:15px 0 6px;font-weight:600;color:#555;}
+input,textarea,select{width:100%;padding:12px 15px;border:1px solid #ccc;border-radius:6px;font-size:15px;}
+textarea{resize:vertical;min-height:100px;}
+.btn-submit{background:linear-gradient(135deg,#43A047,#81C784);color:#fff;border:none;padding:14px 24px;font-size:18px;border-radius:8px;cursor:pointer;margin-top:20px;}
+.btn-submit:hover{transform:translateY(-2px);}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Ayurcure</div>
+  <nav class="nav-links">
+    <a href="signin.html">Sign In</a>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="profile.html">Profile</a>
+    <a href="illness.html">Illness</a>
+    <a href="#">Feedback</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>We'd Love Your Feedback!</h2>
+  <!-- ✅ remove the old form action -->
+  <form id="feedbackForm">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" name="name" placeholder="Your name" required>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+    <label for="rating">How was your experience?</label>
+    <select id="rating" name="rating" required>
+      <option value="">-- Select Rating --</option>
+      <option>Excellent</option>
+      <option>Good</option>
+      <option>Average</option>
+      <option>Poor</option>
+    </select>
+    <label for="comments">Your Feedback</label>
+    <textarea id="comments" name="comments" placeholder="Tell us more..." required></textarea>
+    <button type="submit" class="btn-submit">Submit Feedback</button>
+  </form>
+</div>
+
+<script>
+// ✅ Send feedback data to backend
+document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const rating = document.getElementById("rating").value;
+  const comments = document.getElementById("comments").value;
+
+  try {
+    const response = await fetch("/api/users/feedback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, rating, comments })
+    });
+
+    const data = await response.json();
+    if (data.success) {
+      alert("✅ Feedback submitted successfully!");
+      e.target.reset();
+    } else {
+      alert("❌ Error: " + data.message);
+    }
+  } catch (err) {
+    console.error(err);
+    alert("❌ Something went wrong. Please try again.");
+  }
+});
+</script>
+
+</body>
+</html>
